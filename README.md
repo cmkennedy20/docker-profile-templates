@@ -19,6 +19,7 @@
 # Setup for Fedora Linux
 
 1. Install Docker and the compose plugin `sudo dnf install moby-engine docker-cli docker-buildx docker-compose`
+   - Note: `docker-compose` is just Fedora's package name for the Compose v2 plugin. It provides the `docker compose` command used by this template, which is not included in `docker-cli`
 2. Start Docker and enable it on boot `sudo systemctl enable --now docker`
 3. Optional: run docker without sudo `sudo usermod -aG docker $USER`, then log out and back in (members of the docker group effectively have root access)
 4. Copy the template into place `mkdir -p ~/.bashrc.d && cp fedora-aliases.sh ~/.bashrc.d/` (Fedora's default ~/.bashrc loads every file in this directory)
