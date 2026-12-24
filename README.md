@@ -16,6 +16,14 @@
 4. If it doesn't exist, add the following command to the end your ~/.bashrc file `. ~/.bashrc`
 5. Run `~/.bashrc` to reload the terminal session
 
+# Setup for Fedora Linux
+
+1. Install Docker and the compose plugin `sudo dnf install moby-engine docker-cli docker-buildx docker-compose`
+2. Start Docker and enable it on boot `sudo systemctl enable --now docker`
+3. Optional: run docker without sudo `sudo usermod -aG docker $USER`, then log out and back in (members of the docker group effectively have root access)
+4. Copy the template into place `mkdir -p ~/.bashrc.d && cp fedora-aliases.sh ~/.bashrc.d/` (Fedora's default ~/.bashrc loads every file in this directory)
+5. Run `. ~/.bashrc` to reload the terminal session
+
 # Command definitions
 
 | _Command_ |                                                                                              _Definition_                                                                                              |
@@ -39,7 +47,7 @@
 |   igrab   |                                                       pass any keyword from an image and this will return the image id based on the input string                                                       |
 |   logs    |                                              pass any keyword from a container and this will tail the log stream from that container (CTRL + C to exits)                                               |
 |    rmi    |                                                         pass any keyword for a container and this will remove all images which match the input                                                         |
-|    up     |                                                                  run this to update and upgrade all packages on a debian based system                                                                  |
+|    up     |                                                                  run this to update and upgrade all packages on a debian based system (or Fedora when using fedora-aliases.sh)                                                                  |
 
 # Command breakdown
 
